@@ -6,3 +6,4 @@ verify-report.txt
 package-lock.json
 .DS_Store
 *.tsbuildinfo
+.mimosa/

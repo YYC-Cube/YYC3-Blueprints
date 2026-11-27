@@ -1,11 +1,20 @@
 "use client"
 
-import { AreaChartPanel } from "@/components/business/area-chart-panel"
-import { BarChartPanel } from "@/components/business/bar-chart-panel"
-import { PieChartPanel } from "@/components/business/pie-chart-panel"
-import { RankingList } from "@/components/business/ranking-list"
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Skeleton,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@yyc3/ui"
 import { RealtimeLog, type LogEntry } from "@/components/business/realtime-log"
-import { StatBlock } from "@/components/business/stat-block"
 
 const topStats = [
   { label: "总用户", value: "128,473", change: "+12.5%", icon: "👥" },
@@ -48,53 +57,106 @@ export default function DataDashboard() {
             <h1 className="text-lg font-bold">YYC³ 数据看盘</h1>
             <p className="text-xs text-white/50">实时数据 · 全景监控 · 智能分析</p>
           </div>
+          <Badge variant="secondary" className="hidden sm:inline-flex">@yyc3/ui 已接线</Badge>
         </div>
         <div className="flex items-center gap-4 text-xs text-white/50">
           <span className="flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
             系统正常
           </span>
-          <span>{new Date().toLocaleString("zh-CN")}</span>
-          <button className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
+          <span className="hidden md:inline">{new Date().toLocaleString("zh-CN")}</span>
+          <Button variant="outline" className="h-7 border-white/10 bg-transparent text-white/70 hover:bg-white/10">
             全屏
-          </button>
+          </Button>
         </div>
       </header>
 
-      <div className="grid grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
         {topStats.map((s) => (
-          <StatBlock key={s.label} {...s} />
+          <Card key={s.label} className="bg-white/5 border-white/10">
+            <CardHeader className="pb-2">
+              <CardDescription className="flex items-center gap-1.5 text-white/50">
+                <span>{s.icon}</span>
+                {s.label}
+              </CardDescription>
+              <CardTitle className="text-2xl text-white">{s.value}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Badge
+                variant="outline"
+                className={s.change.startsWith("-") ? "border-white/10 text-blue-300" : "border-white/10 text-emerald-400"}
+              >
+                {s.change}
+              </Badge>
+            </CardContent>
+          </Card>
         ))}
       </div>
 
-      <div className="grid grid-cols-12 gap-4 flex-1">
-        <div className="col-span-5 rounded-xl bg-white/5 border border-white/10 p-4">
-          <h3 className="text-sm font-medium mb-3 text-white/70">用户增长趋势</h3>
-          <AreaChartPanel />
-        </div>
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 flex-1">
+        <Card className="xl:col-span-5 bg-white/5 border-white/10">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm text-white/70">趋势分析</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Tabs defaultValue="growth">
+              <TabsList className="bg-white/5">
+                <TabsTrigger value="growth">用户增长趋势</TabsTrigger>
+                <TabsTrigger value="api">API调用量 (近7天)</TabsTrigger>
+              </TabsList>
+              <TabsContent value="growth" className="pt-3">
+                <Skeleton className="h-48 w-full bg-white/10" />
+                <p className="text-xs text-white/30 mt-2">recharts 面积图接入位 · AreaChartPanel</p>
+              </TabsContent>
+              <TabsContent value="api" className="pt-3">
+                <Skeleton className="h-48 w-full bg-white/10" />
+                <p className="text-xs text-white/30 mt-2">recharts 柱状图接入位 · BarChartPanel</p>
+              </TabsContent>
+            </Tabs>
+          </CardContent>
+        </Card>
 
-        <div className="col-span-4 rounded-xl bg-white/5 border border-white/10 p-4">
-          <h3 className="text-sm font-medium mb-3 text-white/70">模块调用量分布</h3>
-          <PieChartPanel />
-        </div>
+        <Card className="xl:col-span-4 bg-white/5 border-white/10">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm text-white/70">模块调用量分布</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Skeleton className="h-56 w-full bg-white/10" />
+            <p className="text-xs text-white/30 mt-2">recharts 饼图接入位 · PieChartPanel</p>
+          </CardContent>
+        </Card>
 
-        <div className="col-span-3 rounded-xl bg-white/5 border border-white/10 p-4">
-          <h3 className="text-sm font-medium mb-3 text-white/70">模块访问排行</h3>
-          <RankingList data={rankingData} />
-        </div>
+        <Card className="xl:col-span-3 bg-white/5 border-white/10">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm text-white/70">模块访问排行</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2.5">
+            {rankingData.map((r) => (
+              <div key={r.name}>
+                <div className="flex items-center justify-between text-xs mb-1">
+                  <span className="text-white/60">{r.name}</span>
+                  <span className="text-white/40 font-mono">{r.value.toLocaleString()}</span>
+                </div>
+                <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-blue-500 to-purple-500"
+                    style={{ width: `${r.percent}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
       </div>
 
-      <div className="grid grid-cols-12 gap-4">
-        <div className="col-span-7 rounded-xl bg-white/5 border border-white/10 p-4">
-          <h3 className="text-sm font-medium mb-3 text-white/70">API调用量 (近7天)</h3>
-          <BarChartPanel />
-        </div>
-
-        <div className="col-span-5 rounded-xl bg-white/5 border border-white/10 p-4">
-          <h3 className="text-sm font-medium mb-3 text-white/70">实时日志</h3>
+      <Card className="bg-white/5 border-white/10">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm text-white/70">实时日志</CardTitle>
+        </CardHeader>
+        <CardContent>
           <RealtimeLog logs={logData} />
-        </div>
-      </div>
+        </CardContent>
+      </Card>
     </div>
   )
 }
