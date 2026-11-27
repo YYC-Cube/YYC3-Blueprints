@@ -1,0 +1,7 @@
+# YYC³-Blueprints — 验证/构建产物不入库
+node_modules/
+.next/
+.verify-build.log
+verify-report.txt
+package-lock.json
+.DS_Store

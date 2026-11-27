@@ -1,0 +1,823 @@
+{
+  "_meta": {
+    "file": "retrieval-training-data.json",
+    "description": "YYC³-Templates 检索模型训练数据 — 用于 RAG / Embedding / DPO 扩展",
+    "version": "2.0.0",
+    "generated": "2026-05-08",
+    "updated": "2026-05-08",
+    "status": "生产就绪",
+    "context": {
+      "prev": "YYC3-Templates-完整使用指南.md",
+      "next": null,
+      "related": [
+        "YYC3-Templates-资产地图与施工蓝图.md",
+        "YYC3-Templates-完整使用指南.md",
+        "../verify-all.sh"
+      ],
+      "milestone": "YYC3-Templates v2.0 全链路闭环"
+    }
+  },
+  "templates": [
+    {
+      "id": "ai-center",
+      "title": "T01 AI智能中心",
+      "port": 3300,
+      "files": 12,
+      "uniqueComponents": [
+        "sidebar",
+        "chat-panel",
+        "history-panel",
+        "settings-dialog"
+      ],
+      "keywords": [
+        "chat",
+        "AI对话",
+        "ChatGPT",
+        "LLM",
+        "智能助手",
+        "对话平台",
+        "聊天机器人",
+        "客服",
+        "AI助手",
+        "聊天"
+      ],
+      "useCases": [
+        "企业AI助手",
+        "客服系统",
+        "知识问答平台",
+        "智能对话"
+      ],
+      "layout": "左侧栏+主聊天区",
+      "features": [
+        "多会话管理",
+        "历史记录搜索",
+        "模型设置",
+        "流式响应",
+        "Markdown渲染"
+      ],
+      "dependencies": [
+        "@yyc3/ui",
+        "react-markdown",
+        "remark-gfm"
+      ],
+      "cliCommand": "yyc3 create app my-ai-center -t ai-center",
+      "searchQueries": [
+        "我想做一个AI聊天",
+        "ChatGPT风格界面",
+        "智能客服系统",
+        "对话平台开发"
+      ]
+    },
+    {
+      "id": "admin-dashboard",
+      "title": "T02 管理后台",
+      "port": 3201,
+      "files": 12,
+      "uniqueComponents": [
+        "admin-sidebar",
+        "stat-card",
+        "data-table"
+      ],
+      "keywords": [
+        "管理后台",
+        "dashboard",
+        "仪表盘",
+        "admin",
+        "数据管理",
+        "表格",
+        "统计"
+      ],
+      "useCases": [
+        "企业数据管理",
+        "运营后台",
+        "内容管理系统"
+      ],
+      "layout": "侧栏导航+数据区",
+      "features": [
+        "统计卡片",
+        "用户表格",
+        "活动时间线",
+        "角色管理"
+      ],
+      "dependencies": [
+        "@yyc3/ui",
+        "recharts"
+      ],
+      "cliCommand": "yyc3 create app my-admin -t admin-dashboard",
+      "searchQueries": [
+        "后台管理界面",
+        "数据管理面板",
+        "企业后台",
+        "仪表盘开发"
+      ]
+    },
+    {
+      "id": "landing-page",
+      "title": "T03 企业官网",
+      "port": 3200,
+      "files": 14,
+      "uniqueComponents": [
+        "site-header",
+        "site-footer",
+        "hero",
+        "features",
+        "stats",
+        "pricing",
+        "cta"
+      ],
+      "keywords": [
+        "官网",
+        "landing",
+        "首页",
+        "产品页",
+        "营销",
+        "SaaS",
+        "定价",
+        "CTA"
+      ],
+      "useCases": [
+        "SaaS产品官网",
+        "企业官网",
+        "产品发布页",
+        "营销落地页"
+      ],
+      "layout": "全屏滚动+多Section",
+      "features": [
+        "Hero区",
+        "特性展示",
+        "数据统计",
+        "定价方案",
+        "CTA行动号召"
+      ],
+      "dependencies": [
+        "@yyc3/ui",
+        "@yyc3/motion"
+      ],
+      "cliCommand": "yyc3 create app my-site -t landing-page",
+      "searchQueries": [
+        "公司官网模板",
+        "产品发布页面",
+        "SaaS官网",
+        "落地页设计"
+      ]
+    },
+    {
+      "id": "ai-medical",
+      "title": "T04 AI医疗",
+      "port": 3205,
+      "files": 8,
+      "uniqueComponents": [],
+      "keywords": [
+        "医疗",
+        "AI问诊",
+        "健康",
+        "症状",
+        "医生",
+        "病历",
+        "诊断"
+      ],
+      "useCases": [
+        "AI智能问诊",
+        "健康档案管理",
+        "症状自查"
+      ],
+      "layout": "侧栏+主内容",
+      "features": [
+        "症状选择器",
+        "健康指标",
+        "就诊历史"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-medical -t ai-medical",
+      "searchQueries": [
+        "医疗AI系统",
+        "智能问诊",
+        "健康管理平台"
+      ]
+    },
+    {
+      "id": "learning-platform",
+      "title": "T05 学习平台",
+      "port": 3203,
+      "files": 11,
+      "uniqueComponents": [
+        "learn-sidebar",
+        "course-card"
+      ],
+      "keywords": [
+        "学习",
+        "课程",
+        "教育",
+        "培训",
+        "在线教育",
+        "考试",
+        "MOOC"
+      ],
+      "useCases": [
+        "在线课程平台",
+        "企业培训系统",
+        "考试系统"
+      ],
+      "layout": "侧栏+课程网格",
+      "features": [
+        "课程列表",
+        "进度追踪",
+        "等级分类",
+        "学习统计"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-learning -t learning-platform",
+      "searchQueries": [
+        "在线学习平台",
+        "课程管理系统",
+        "教育培训网站"
+      ]
+    },
+    {
+      "id": "smart-city",
+      "title": "T06 智慧城市",
+      "port": 3206,
+      "files": 8,
+      "uniqueComponents": [],
+      "keywords": [
+        "智慧城市",
+        "城市管理",
+        "公共服务",
+        "IoT",
+        "城市AI",
+        "政务"
+      ],
+      "useCases": [
+        "城市服务大厅",
+        "智慧政务",
+        "IoT监控"
+      ],
+      "layout": "深色主题+顶部导航",
+      "features": [
+        "城市统计",
+        "8大服务分类",
+        "AI城市助手"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-city -t smart-city",
+      "searchQueries": [
+        "智慧城市系统",
+        "城市管理平台",
+        "政务服务网站"
+      ]
+    },
+    {
+      "id": "3d-portal",
+      "title": "T07 3D门户",
+      "port": 3207,
+      "files": 8,
+      "uniqueComponents": [],
+      "keywords": [
+        "3D",
+        "三维",
+        "交互",
+        "沉浸式",
+        "Spline",
+        "WebGL",
+        "门户"
+      ],
+      "useCases": [
+        "3D产品展示",
+        "沉浸式门户",
+        "元宇宙入口"
+      ],
+      "layout": "纯黑背景+3D动画",
+      "features": [
+        "同心圆动画",
+        "渐变文字",
+        "Spline集成预留"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-3d -t 3d-portal",
+      "searchQueries": [
+        "3D网站模板",
+        "沉浸式网页",
+        "三维交互体验"
+      ]
+    },
+    {
+      "id": "crm-system",
+      "title": "T08 CRM",
+      "port": 3208,
+      "files": 8,
+      "uniqueComponents": [],
+      "keywords": [
+        "CRM",
+        "客户管理",
+        "销售",
+        "漏斗",
+        "跟进",
+        "商机",
+        "客户关系"
+      ],
+      "useCases": [
+        "客户关系管理",
+        "销售管理",
+        "商机跟进"
+      ],
+      "layout": "侧栏+数据区",
+      "features": [
+        "统计卡片",
+        "客户表格",
+        "状态标签"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-crm -t crm-system",
+      "searchQueries": [
+        "CRM系统开发",
+        "客户管理界面",
+        "销售管理系统"
+      ]
+    },
+    {
+      "id": "data-dashboard",
+      "title": "T09 数据看盘",
+      "port": 3202,
+      "files": 14,
+      "uniqueComponents": [
+        "stat-block",
+        "area-chart-panel",
+        "pie-chart-panel",
+        "bar-chart-panel",
+        "ranking-list",
+        "realtime-log"
+      ],
+      "keywords": [
+        "数据大屏",
+        "看盘",
+        "可视化",
+        "图表",
+        "dashboard",
+        "监控",
+        "实时数据"
+      ],
+      "useCases": [
+        "数据可视化大屏",
+        "实时监控中心",
+        "运营数据看板"
+      ],
+      "layout": "全屏深色+多面板",
+      "features": [
+        "6个统计块",
+        "面积图",
+        "饼图",
+        "柱状图",
+        "排名列表",
+        "实时日志"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-dashboard -t data-dashboard",
+      "searchQueries": [
+        "数据大屏设计",
+        "可视化看板",
+        "监控大屏",
+        "实时数据展示"
+      ]
+    },
+    {
+      "id": "ai-code-ide",
+      "title": "T10 AI编程IDE",
+      "port": 3209,
+      "files": 8,
+      "uniqueComponents": [],
+      "keywords": [
+        "IDE",
+        "代码编辑器",
+        "编程",
+        "AI编程",
+        "VS Code",
+        "开发工具"
+      ],
+      "useCases": [
+        "在线代码编辑器",
+        "AI编程助手",
+        "开发工具"
+      ],
+      "layout": "VS Code风格暗色",
+      "features": [
+        "活动栏",
+        "文件树",
+        "标签页",
+        "代码编辑",
+        "AI面板"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-ide -t ai-code-ide",
+      "searchQueries": [
+        "在线IDE开发",
+        "代码编辑器界面",
+        "AI编程工具"
+      ]
+    },
+    {
+      "id": "financial-quant",
+      "title": "T11 金融量化",
+      "port": 3210,
+      "files": 8,
+      "uniqueComponents": [],
+      "keywords": [
+        "金融",
+        "量化",
+        "交易",
+        "K线",
+        "股票",
+        "加密货币",
+        "行情"
+      ],
+      "useCases": [
+        "交易系统",
+        "行情看盘",
+        "量化策略"
+      ],
+      "layout": "暗色交易主题",
+      "features": [
+        "价格展示",
+        "K线图预留",
+        "交易对",
+        "买卖面板",
+        "持仓"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-trading -t financial-quant",
+      "searchQueries": [
+        "金融交易界面",
+        "量化交易系统",
+        "行情看盘开发"
+      ]
+    },
+    {
+      "id": "music-player",
+      "title": "T12 音乐播放器",
+      "port": 3213,
+      "files": 8,
+      "uniqueComponents": [],
+      "keywords": [
+        "音乐",
+        "播放器",
+        "歌单",
+        "歌词",
+        "音频",
+        "播放控制"
+      ],
+      "useCases": [
+        "音乐播放应用",
+        "播客平台",
+        "音频管理"
+      ],
+      "layout": "暗色+底部播放栏",
+      "features": [
+        "歌单列表",
+        "播放控制",
+        "进度条",
+        "音频可视化"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-music -t music-player",
+      "searchQueries": [
+        "音乐播放器开发",
+        "音频播放界面",
+        "歌单管理系统"
+      ]
+    },
+    {
+      "id": "devops-monitor",
+      "title": "T13 DevOps监控",
+      "port": 3211,
+      "files": 8,
+      "uniqueComponents": [],
+      "keywords": [
+        "DevOps",
+        "运维",
+        "监控",
+        "告警",
+        "部署",
+        "CI/CD",
+        "日志"
+      ],
+      "useCases": [
+        "运维监控",
+        "部署管理",
+        "告警系统"
+      ],
+      "layout": "侧栏+状态区",
+      "features": [
+        "环境状态卡",
+        "告警面板",
+        "部署历史"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-devops -t devops-monitor",
+      "searchQueries": [
+        "DevOps监控面板",
+        "运维管理系统",
+        "部署监控工具"
+      ]
+    },
+    {
+      "id": "saas-platform",
+      "title": "T14 SaaS",
+      "port": 3212,
+      "files": 8,
+      "uniqueComponents": [],
+      "keywords": [
+        "SaaS",
+        "多租户",
+        "API",
+        "计费",
+        "团队",
+        "工作空间",
+        "订阅"
+      ],
+      "useCases": [
+        "SaaS平台",
+        "API管理",
+        "团队协作"
+      ],
+      "layout": "工作空间侧栏",
+      "features": [
+        "团队统计",
+        "API密钥管理",
+        "工作空间"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-saas -t saas-platform",
+      "searchQueries": [
+        "SaaS平台开发",
+        "多租户系统",
+        "API管理界面"
+      ]
+    },
+    {
+      "id": "ai-call-center",
+      "title": "T15 AI呼叫中心",
+      "port": 3214,
+      "files": 8,
+      "uniqueComponents": [],
+      "keywords": [
+        "呼叫中心",
+        "客服",
+        "通话",
+        "AI转写",
+        "电话",
+        "语音",
+        "坐席"
+      ],
+      "useCases": [
+        "呼叫中心",
+        "AI客服",
+        "电话转写"
+      ],
+      "layout": "侧栏+通话面板",
+      "features": [
+        "通话统计",
+        "最近通话",
+        "AI实时转写",
+        "AI建议"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-callcenter -t ai-call-center",
+      "searchQueries": [
+        "呼叫中心系统",
+        "AI客服开发",
+        "电话转写平台"
+      ]
+    },
+    {
+      "id": "knowledge-wiki",
+      "title": "T16 知识库",
+      "port": 3204,
+      "files": 11,
+      "uniqueComponents": [
+        "wiki-header",
+        "wiki-sidebar",
+        "docs/[slug]/page"
+      ],
+      "keywords": [
+        "知识库",
+        "wiki",
+        "文档",
+        "搜索",
+        "知识管理",
+        "团队文档"
+      ],
+      "useCases": [
+        "团队知识库",
+        "技术文档",
+        "产品手册"
+      ],
+      "layout": "头部搜索+侧栏树+内容区",
+      "features": [
+        "文档树导航",
+        "Ctrl+K搜索",
+        "面包屑",
+        "前后导航"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-wiki -t knowledge-wiki",
+      "searchQueries": [
+        "知识库系统",
+        "Wiki开发",
+        "文档管理平台"
+      ]
+    },
+    {
+      "id": "ecommerce-shop",
+      "title": "T17 电商",
+      "port": 3215,
+      "files": 8,
+      "uniqueComponents": [],
+      "keywords": [
+        "电商",
+        "商城",
+        "购物",
+        "商品",
+        "订单",
+        "购物车",
+        "支付"
+      ],
+      "useCases": [
+        "电商商城",
+        "数字商品销售",
+        "订阅商店"
+      ],
+      "layout": "顶部导航+商品网格",
+      "features": [
+        "商品卡片",
+        "购物车",
+        "分类导航"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-shop -t ecommerce-shop",
+      "searchQueries": [
+        "电商网站开发",
+        "在线商城",
+        "商品管理系统"
+      ]
+    },
+    {
+      "id": "portfolio",
+      "title": "T18 Portfolio",
+      "port": 3216,
+      "files": 8,
+      "uniqueComponents": [],
+      "keywords": [
+        "作品集",
+        "个人主页",
+        "简历",
+        "展示",
+        "portfolio",
+        "项目展示"
+      ],
+      "useCases": [
+        "个人作品集",
+        "团队展示",
+        "项目案例"
+      ],
+      "layout": "居中单页滚动",
+      "features": [
+        "头像+简介",
+        "项目卡片",
+        "技能标签",
+        "联系方式"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-portfolio -t portfolio",
+      "searchQueries": [
+        "个人作品集网站",
+        "项目展示页面",
+        "Portfolio开发"
+      ]
+    },
+    {
+      "id": "table-converter",
+      "title": "T19 表格转换",
+      "port": 3217,
+      "files": 8,
+      "uniqueComponents": [],
+      "keywords": [
+        "表格转换",
+        "CSV",
+        "JSON",
+        "YAML",
+        "XML",
+        "Excel",
+        "格式转换"
+      ],
+      "useCases": [
+        "数据格式转换",
+        "表格处理",
+        "文件转换工具"
+      ],
+      "layout": "居中工具页",
+      "features": [
+        "拖拽上传",
+        "格式选择",
+        "预览",
+        "导出"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-converter -t table-converter",
+      "searchQueries": [
+        "表格格式转换",
+        "CSV转JSON",
+        "数据格式转换工具"
+      ]
+    },
+    {
+      "id": "forum-community",
+      "title": "T20 论坛",
+      "port": 3218,
+      "files": 8,
+      "uniqueComponents": [],
+      "keywords": [
+        "论坛",
+        "社区",
+        "帖子",
+        "评论",
+        "讨论",
+        "问答",
+        "发帖"
+      ],
+      "useCases": [
+        "技术社区",
+        "问答论坛",
+        "讨论区"
+      ],
+      "layout": "顶部导航+帖子列表",
+      "features": [
+        "帖子列表",
+        "标签分类",
+        "回复统计",
+        "浏览量"
+      ],
+      "dependencies": [
+        "@yyc3/ui"
+      ],
+      "cliCommand": "yyc3 create app my-forum -t forum-community",
+      "searchQueries": [
+        "论坛系统开发",
+        "社区网站",
+        "问答平台"
+      ]
+    }
+  ],
+  "embeddingConfig": {
+    "model_zh": "bge-large-zh-v1.5",
+    "model_en": "text-embedding-3-small",
+    "dimensions_zh": 1024,
+    "dimensions_en": 1536,
+    "chunkSize": "200-500 tokens",
+    "vectorStore": "ChromaDB (dev) / Pinecone (prod) / FAISS (offline)"
+  },
+  "regressionConfig": {
+    "baselineDir": "_baseline/",
+    "scoring": {
+      "fileIntegrity": 0.3,
+      "contentValidity": 0.3,
+      "buildSuccess": 0.2,
+      "depSecurity": 0.2
+    },
+    "thresholds": {
+      "pass": 0.95,
+      "warn": 0.80,
+      "fail": 0.80
+    }
+  }
+}
