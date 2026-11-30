@@ -30,3 +30,18 @@ export const adminUserSchema = z.object({
 export type StatTrend = z.infer<typeof statTrendSchema>
 export type StatItem = z.infer<typeof statItemSchema>
 export type AdminUser = z.infer<typeof adminUserSchema>
+
+/** 活动流级别 */
+export const activityLevelSchema = z.enum(["info", "success", "warn", "error"])
+
+/** 活动流条目（dashboard 主区"系统活动"数据契约；level 缺省补 info） */
+export const activityItemSchema = z.object({
+  action: z.string().min(1),
+  detail: z.string().min(1),
+  time: z.string().min(1),
+  level: activityLevelSchema.default("info"),
+})
+
+export type ActivityItem = z.infer<typeof activityItemSchema>
+/** 组件 props 接受契约输入型（level 可缺省） */
+export type ActivityItemInput = z.input<typeof activityItemSchema>

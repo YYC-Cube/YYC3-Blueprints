@@ -1,7 +1,21 @@
 import { Avatar, Badge } from "@yyc3/ui"
+import { ActivityFeed } from "@/components/business/activity-feed"
 import { DataTable, type DataTableColumn } from "@/components/business/data-table"
 import { StatCard } from "@/components/business/stat-card"
-import { adminUserSchema, statItemSchema, type AdminUser } from "@/components/business/schema"
+import {
+  activityItemSchema,
+  adminUserSchema,
+  statItemSchema,
+  type AdminUser,
+} from "@/components/business/schema"
+
+const activities = activityItemSchema.array().parse([
+  { action: "用户登录", detail: "张三 从北京登录", time: "2分钟前", level: "info" },
+  { action: "数据更新", detail: "CRM模块批量导入完成", time: "15分钟前", level: "success" },
+  { action: "系统告警", detail: "API响应时间 > 200ms", time: "30分钟前", level: "warn" },
+  { action: "部署完成", detail: "v2.1.4 已上线生产环境", time: "1小时前", level: "success" },
+  { action: "安全审计", detail: "权限变更审核通过", time: "2小时前", level: "info" },
+])
 
 const stats = statItemSchema.array().parse([
   { title: "总用户数", value: "12,847", change: "+12.5%", trend: "up" },
@@ -86,24 +100,7 @@ export default function DashboardPage() {
         <div className="lg:col-span-3">
           <div className="rounded-xl border border-border p-5">
             <h2 className="text-base font-semibold mb-4">系统活动</h2>
-            <div className="space-y-3">
-              {[
-                { action: "用户登录", detail: "张三 从北京登录", time: "2分钟前" },
-                { action: "数据更新", detail: "CRM模块批量导入完成", time: "15分钟前" },
-                { action: "系统告警", detail: "API响应时间 > 200ms", time: "30分钟前" },
-                { action: "部署完成", detail: "v2.1.4 已上线生产环境", time: "1小时前" },
-                { action: "安全审计", detail: "权限变更审核通过", time: "2小时前" },
-              ].map((event, i) => (
-                <div key={i} className="flex items-start gap-3 py-2">
-                  <div className="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0" />
-                  <div className="flex-1 min-w-0">
-                    <div className="text-sm font-medium">{event.action}</div>
-                    <div className="text-xs text-muted-foreground">{event.detail}</div>
-                  </div>
-                  <span className="text-xs text-muted-foreground shrink-0">{event.time}</span>
-                </div>
-              ))}
-            </div>
+            <ActivityFeed items={activities} />
           </div>
         </div>
       </div>

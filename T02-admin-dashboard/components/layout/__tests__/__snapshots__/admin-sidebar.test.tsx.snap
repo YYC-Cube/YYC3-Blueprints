@@ -1,0 +1,186 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AdminSidebar > 快照：默认态 1`] = `
+<DocumentFragment>
+  <aside
+    class="flex w-64 shrink-0 flex-col border-r border-border bg-sidebar-background"
+  >
+    <div
+      class="flex h-16 items-center border-b border-border px-6"
+    >
+      <div
+        class="flex items-center gap-2"
+      >
+        <div
+          class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary"
+        >
+          <span
+            class="text-xs font-bold text-primary-foreground"
+          >
+            Y³
+          </span>
+        </div>
+        <div>
+          <div
+            class="text-sm font-semibold"
+          >
+            YYC³ Admin
+          </div>
+          <div
+            class="text-xs text-muted-foreground"
+          >
+            管理后台
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav
+      aria-label="管理导航"
+      class="flex-1 space-y-1 p-3"
+    >
+      <a
+        aria-current="page"
+        class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+        href="/dashboard"
+      >
+        <svg
+          fill="none"
+          height="18"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="18"
+        >
+          <rect
+            height="7"
+            rx="1"
+            width="7"
+            x="3"
+            y="3"
+          />
+          <rect
+            height="7"
+            rx="1"
+            width="7"
+            x="14"
+            y="3"
+          />
+          <rect
+            height="7"
+            rx="1"
+            width="7"
+            x="3"
+            y="14"
+          />
+          <rect
+            height="7"
+            rx="1"
+            width="7"
+            x="14"
+            y="14"
+          />
+        </svg>
+        仪表盘
+      </a>
+      <a
+        class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+        href="/users"
+      >
+        <svg
+          fill="none"
+          height="18"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="18"
+        >
+          <path
+            d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
+          />
+          <circle
+            cx="9"
+            cy="7"
+            r="4"
+          />
+          <path
+            d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+          />
+        </svg>
+        用户管理
+      </a>
+      <a
+        class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+        href="/analytics"
+      >
+        <svg
+          fill="none"
+          height="18"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="18"
+        >
+          <path
+            d="M18 20V10M12 20V4M6 20v-6"
+          />
+        </svg>
+        数据分析
+      </a>
+      <a
+        class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+        href="/settings"
+      >
+        <svg
+          fill="none"
+          height="18"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="18"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="3"
+          />
+          <path
+            d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+          />
+        </svg>
+        系统设置
+      </a>
+    </nav>
+    <div
+      class="border-t border-border p-3"
+    >
+      <div
+        class="flex items-center gap-3 px-3 py-2"
+      >
+        <div
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10"
+        >
+          <span
+            class="text-xs font-medium text-primary"
+          >
+            管
+          </span>
+        </div>
+        <div
+          class="min-w-0 flex-1"
+        >
+          <div
+            class="truncate text-sm font-medium"
+          >
+            管理员
+          </div>
+          <div
+            class="truncate text-xs text-muted-foreground"
+          >
+            admin@yyc3.top
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</DocumentFragment>
+`;
