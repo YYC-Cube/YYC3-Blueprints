@@ -1,9 +1,8 @@
 "use client"
 
 // T02-AdminDashboard · 管理后台首页（行业样板页）
-// 接线 @yyc3/ui 2.1.2 —— 消费 12 个导出：Button / Badge / Avatar / Input /
-// Card / CardHeader / CardTitle / CardContent / Tabs / TabsList / TabsTrigger / TabsContent
-// 行业身份沿用原 dashboard 页数据：stats 运营指标、recentUsers 用户表、系统活动流
+// S2 竖切：StatCard / DataTable 为 KB-UI 素材入库件（ui-management common-kpi-card / common-data-table
+// 经 AST 抽取 → 剥离业务 props → zod 契约 → 基座 @yyc3/ui Card/Table 族重建），数据一律过 schema 契约。
 import {
   Avatar,
   Badge,
@@ -18,20 +17,61 @@ import {
   TabsList,
   TabsTrigger,
 } from "@yyc3/ui"
+import { DataTable, type DataTableColumn } from "../components/business/data-table"
+import { StatCard } from "../components/business/stat-card"
+import { adminUserSchema, statItemSchema, type AdminUser } from "../components/business/schema"
 
-const stats = [
-  { title: "总用户数", value: "12,847", change: "+12.5%", trend: "up" as const },
-  { title: "活跃用户", value: "3,421", change: "+8.2%", trend: "up" as const },
-  { title: "API调用量", value: "284.5K", change: "+23.1%", trend: "up" as const },
-  { title: "系统健康", value: "99.97%", change: "+0.02%", trend: "up" as const },
-]
+const stats = statItemSchema.array().parse([
+  { title: "总用户数", value: "12,847", change: "+12.5%", trend: "up" },
+  { title: "活跃用户", value: "3,421", change: "+8.2%", trend: "up" },
+  { title: "API调用量", value: "284.5K", change: "+23.1%", trend: "up" },
+  { title: "系统健康", value: "99.97%", change: "+0.02%", trend: "neutral" },
+])
 
-const recentUsers = [
+const recentUsers = adminUserSchema.array().parse([
   { name: "张三", email: "zhangsan@example.com", role: "管理员", status: "活跃", lastLogin: "2分钟前" },
   { name: "李四", email: "lisi@example.com", role: "编辑", status: "活跃", lastLogin: "15分钟前" },
   { name: "王五", email: "wangwu@example.com", role: "查看者", status: "离线", lastLogin: "2小时前" },
   { name: "赵六", email: "zhaoliu@example.com", role: "编辑", status: "活跃", lastLogin: "30分钟前" },
   { name: "孙七", email: "sunqi@example.com", role: "管理员", status: "活跃", lastLogin: "1小时前" },
+])
+
+const userColumns: DataTableColumn<AdminUser>[] = [
+  {
+    key: "name",
+    label: "用户",
+    sortable: true,
+    render: (u) => (
+      <div className="flex items-center gap-2.5">
+        <Avatar className="h-7 w-7 border border-zinc-700 bg-zinc-800 text-[10px] text-zinc-300">
+          {u.name.slice(0, 1)}
+        </Avatar>
+        <div>
+          <div className="font-medium">{u.name}</div>
+          <div className="text-xs text-zinc-500">{u.email}</div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    key: "role",
+    label: "角色",
+    render: (u) => (
+      <Badge variant="outline" className="border-zinc-700 text-zinc-300">{u.role}</Badge>
+    ),
+  },
+  {
+    key: "status",
+    label: "状态",
+    sortable: true,
+    render: (u) => (
+      <span className={`inline-flex items-center gap-1.5 text-xs ${u.status === "活跃" ? "text-emerald-400" : "text-zinc-500"}`}>
+        <span className={`h-1.5 w-1.5 rounded-full ${u.status === "活跃" ? "bg-emerald-400" : "bg-zinc-600"}`} />
+        {u.status}
+      </span>
+    ),
+  },
+  { key: "lastLogin", label: "最后登录" },
 ]
 
 const activities = [
@@ -79,18 +119,7 @@ export default function HomePage() {
       {/* 运营指标 */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
-          <Card key={s.title} className="border-zinc-800 bg-zinc-900">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-zinc-400">{s.title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{s.value}</div>
-              <div className={`mt-2 text-xs ${s.trend === "up" ? "text-emerald-400" : "text-red-400"}`}>
-                {s.change}
-                <span className="ml-1 text-zinc-500">vs 上周</span>
-              </div>
-            </CardContent>
-          </Card>
+          <StatCard key={s.title} {...s} className="border-zinc-800 bg-zinc-900" changeLabel="vs 上周" />
         ))}
       </div>
 
@@ -108,45 +137,13 @@ export default function HomePage() {
               <CardTitle className="text-base">最近用户</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-zinc-800 text-left text-zinc-500">
-                      <th className="px-2 py-3 font-medium">用户</th>
-                      <th className="px-2 py-3 font-medium">角色</th>
-                      <th className="px-2 py-3 font-medium">状态</th>
-                      <th className="px-2 py-3 font-medium">最后登录</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {recentUsers.map((u) => (
-                      <tr key={u.email} className="border-b border-zinc-800/60 last:border-0 hover:bg-zinc-800/40">
-                        <td className="px-2 py-3">
-                          <div className="flex items-center gap-2.5">
-                            <Avatar className="h-7 w-7 border border-zinc-700 bg-zinc-800 text-[10px] text-zinc-300">
-                              {u.name.slice(0, 1)}
-                            </Avatar>
-                            <div>
-                              <div className="font-medium">{u.name}</div>
-                              <div className="text-xs text-zinc-500">{u.email}</div>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="px-2 py-3">
-                          <Badge variant="outline" className="border-zinc-700 text-zinc-300">{u.role}</Badge>
-                        </td>
-                        <td className="px-2 py-3">
-                          <span className={`inline-flex items-center gap-1.5 text-xs ${u.status === "活跃" ? "text-emerald-400" : "text-zinc-500"}`}>
-                            <span className={`h-1.5 w-1.5 rounded-full ${u.status === "活跃" ? "bg-emerald-400" : "bg-zinc-600"}`} />
-                            {u.status}
-                          </span>
-                        </td>
-                        <td className="px-2 py-3 text-zinc-500">{u.lastLogin}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <DataTable
+                data={recentUsers}
+                columns={userColumns}
+                rowKey={(u) => u.email}
+                searchPlaceholder="搜索用户 / 邮箱 / 角色…"
+                pageSize={10}
+              />
             </CardContent>
           </Card>
         </TabsContent>
