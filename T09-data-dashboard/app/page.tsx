@@ -8,33 +8,67 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  Skeleton,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from "@yyc3/ui"
-import { RealtimeLog, type LogEntry } from "@/components/business/realtime-log"
+import { AreaChartPanel } from "@/components/business/area-chart-panel"
+import { BarChartPanel } from "@/components/business/bar-chart-panel"
+import { PieChartPanel } from "@/components/business/pie-chart-panel"
+import { RankingList } from "@/components/business/ranking-list"
+import { RealtimeLog } from "@/components/business/realtime-log"
+import { StatBlock } from "@/components/business/stat-block"
+import {
+  chartDatumSchema,
+  chartSliceSchema,
+  logEntrySchema,
+  rankingItemSchema,
+  statBlockItemSchema,
+  trendPointsSchema,
+  type LogEntry,
+} from "@/components/business/schema"
 
-const topStats = [
+const topStats = statBlockItemSchema.array().parse([
   { label: "总用户", value: "128,473", change: "+12.5%", icon: "👥" },
   { label: "今日活跃", value: "34,219", change: "+8.2%", icon: "🔥" },
   { label: "API调用", value: "2.84M", change: "+23.1%", icon: "⚡" },
   { label: "系统负载", value: "67.3%", change: "-2.1%", icon: "📊" },
   { label: "响应时间", value: "142ms", change: "-15ms", icon: "⏱" },
   { label: "可用率", value: "99.97%", change: "+0.02%", icon: "✅" },
-]
+])
 
-const rankingData = [
+const growthPoints = trendPointsSchema.parse([30, 45, 35, 60, 48, 72, 55, 80, 65, 90, 78, 95])
+const growthLabels = ["1月", "3月", "6月", "9月", "12月"]
+
+const apiData = chartDatumSchema.array().parse([
+  { label: "周一", value: 420 },
+  { label: "周二", value: 380 },
+  { label: "周三", value: 510 },
+  { label: "周四", value: 470 },
+  { label: "周五", value: 590 },
+  { label: "周六", value: 320 },
+  { label: "周日", value: 280 },
+])
+
+const pieData = chartSliceSchema.array().parse([
+  { label: "AI智能中心", value: 35, color: "oklch(0.6 0.2 264)" },
+  { label: "管理后台", value: 25, color: "oklch(0.6 0.118 184.704)" },
+  { label: "数据看盘", value: 20, color: "oklch(0.769 0.188 70.08)" },
+  { label: "知识库", value: 12, color: "oklch(0.645 0.246 16.439)" },
+  { label: "其他", value: 8, color: "oklch(0.556 0.017 285.823)" },
+])
+
+const rankingData = rankingItemSchema.array().parse([
   { name: "AI智能中心", value: 45230, percent: 95 },
   { name: "管理后台", value: 38120, percent: 80 },
   { name: "数据看盘", value: 29840, percent: 63 },
   { name: "知识库Wiki", value: 24100, percent: 51 },
   { name: "学习平台", value: 18700, percent: 39 },
   { name: "CRM系统", value: 15340, percent: 32 },
-]
+])
 
-const logData: LogEntry[] = [
+const logData: LogEntry[] = logEntrySchema.array().parse([
   { time: "14:32:08", level: "info", msg: "用户 zhangsan 登录成功" },
   { time: "14:32:05", level: "warn", msg: "API /v2/models 响应 > 200ms (312ms)" },
   { time: "14:31:58", level: "info", msg: "DPO训练 step 36/109 完成 loss=0.423" },
@@ -43,7 +77,7 @@ const logData: LogEntry[] = [
   { time: "14:31:12", level: "info", msg: "部署 v2.1.4 → 生产环境完成" },
   { time: "14:30:55", level: "info", msg: "AI助手对话 #8473 完成 tokens=1.2k" },
   { time: "14:30:40", level: "warn", msg: "缓存命中率降至 78%，建议扩容" },
-]
+])
 
 export default function DataDashboard() {
   return (
@@ -73,23 +107,7 @@ export default function DataDashboard() {
 
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
         {topStats.map((s) => (
-          <Card key={s.label} className="bg-white/5 border-white/10">
-            <CardHeader className="pb-2">
-              <CardDescription className="flex items-center gap-1.5 text-white/50">
-                <span>{s.icon}</span>
-                {s.label}
-              </CardDescription>
-              <CardTitle className="text-2xl text-white">{s.value}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Badge
-                variant="outline"
-                className={s.change.startsWith("-") ? "border-white/10 text-blue-300" : "border-white/10 text-emerald-400"}
-              >
-                {s.change}
-              </Badge>
-            </CardContent>
-          </Card>
+          <StatBlock key={s.label} {...s} />
         ))}
       </div>
 
@@ -105,12 +123,10 @@ export default function DataDashboard() {
                 <TabsTrigger value="api">API调用量 (近7天)</TabsTrigger>
               </TabsList>
               <TabsContent value="growth" className="pt-3">
-                <Skeleton className="h-48 w-full bg-white/10" />
-                <p className="text-xs text-white/30 mt-2">recharts 面积图接入位 · AreaChartPanel</p>
+                <AreaChartPanel points={growthPoints} labels={growthLabels} />
               </TabsContent>
               <TabsContent value="api" className="pt-3">
-                <Skeleton className="h-48 w-full bg-white/10" />
-                <p className="text-xs text-white/30 mt-2">recharts 柱状图接入位 · BarChartPanel</p>
+                <BarChartPanel data={apiData} formatValue={(v) => `${v}K`} />
               </TabsContent>
             </Tabs>
           </CardContent>
@@ -121,8 +137,7 @@ export default function DataDashboard() {
             <CardTitle className="text-sm text-white/70">模块调用量分布</CardTitle>
           </CardHeader>
           <CardContent>
-            <Skeleton className="h-56 w-full bg-white/10" />
-            <p className="text-xs text-white/30 mt-2">recharts 饼图接入位 · PieChartPanel</p>
+            <PieChartPanel data={pieData} holeFill="#0a0e1a" />
           </CardContent>
         </Card>
 
@@ -130,21 +145,8 @@ export default function DataDashboard() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm text-white/70">模块访问排行</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-2.5">
-            {rankingData.map((r) => (
-              <div key={r.name}>
-                <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="text-white/60">{r.name}</span>
-                  <span className="text-white/40 font-mono">{r.value.toLocaleString()}</span>
-                </div>
-                <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-blue-500 to-purple-500"
-                    style={{ width: `${r.percent}%` }}
-                  />
-                </div>
-              </div>
-            ))}
+          <CardContent>
+            <RankingList data={rankingData} />
           </CardContent>
         </Card>
       </div>
