@@ -1,0 +1,89 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`StatCard > 快照：完整 props 1`] = `
+<DocumentFragment>
+  <div
+    class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm transition-shadow hover:shadow-md"
+    data-slot="card"
+  >
+    <div
+      class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] gap-2 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6 flex-row items-center justify-between space-y-0 pb-2"
+      data-slot="card-header"
+    >
+      <div
+        class="leading-none text-sm font-medium text-muted-foreground"
+        data-slot="card-title"
+      >
+        总用户数
+      </div>
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-chart-line h-4 w-4 text-muted-foreground"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M3 3v16a2 2 0 0 0 2 2h16"
+        />
+        <path
+          d="m19 9-5 5-4-4-3 3"
+        />
+      </svg>
+    </div>
+    <div
+      class="px-6"
+      data-slot="card-content"
+    >
+      <div
+        class="text-2xl font-bold"
+      >
+        12,847
+      </div>
+      <p
+        class="mt-1 text-xs text-muted-foreground"
+      >
+        累计注册
+      </p>
+      <div
+        class="mt-2 flex items-center gap-1 text-xs text-emerald-500"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-trending-up h-3 w-3"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <polyline
+            points="22 7 13.5 15.5 8.5 10.5 2 17"
+          />
+          <polyline
+            points="16 7 22 7 22 13"
+          />
+        </svg>
+        <span>
+          +12.5%
+        </span>
+        <span
+          class="ml-1 text-muted-foreground"
+        >
+          vs 上期
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;

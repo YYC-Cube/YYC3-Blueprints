@@ -1,19 +1,55 @@
-import { DataTable } from "@/components/business/data-table"
+import { Avatar, Badge } from "@yyc3/ui"
+import { DataTable, type DataTableColumn } from "@/components/business/data-table"
 import { StatCard } from "@/components/business/stat-card"
+import { adminUserSchema, statItemSchema, type AdminUser } from "@/components/business/schema"
 
-const stats = [
-  { title: "总用户数", value: "12,847", change: "+12.5%", trend: "up" as const },
-  { title: "活跃用户", value: "3,421", change: "+8.2%", trend: "up" as const },
-  { title: "API调用量", value: "284.5K", change: "+23.1%", trend: "up" as const },
-  { title: "系统健康", value: "99.97%", change: "+0.02%", trend: "up" as const },
-]
+const stats = statItemSchema.array().parse([
+  { title: "总用户数", value: "12,847", change: "+12.5%", trend: "up" },
+  { title: "活跃用户", value: "3,421", change: "+8.2%", trend: "up" },
+  { title: "API调用量", value: "284.5K", change: "+23.1%", trend: "up" },
+  { title: "系统健康", value: "99.97%", change: "+0.02%", trend: "neutral" },
+])
 
-const recentUsers = [
+const recentUsers = adminUserSchema.array().parse([
   { name: "张三", email: "zhangsan@example.com", role: "管理员", status: "活跃", lastLogin: "2分钟前" },
   { name: "李四", email: "lisi@example.com", role: "编辑", status: "活跃", lastLogin: "15分钟前" },
   { name: "王五", email: "wangwu@example.com", role: "查看者", status: "离线", lastLogin: "2小时前" },
   { name: "赵六", email: "zhaoliu@example.com", role: "编辑", status: "活跃", lastLogin: "30分钟前" },
   { name: "孙七", email: "sunqi@example.com", role: "管理员", status: "活跃", lastLogin: "1小时前" },
+])
+
+const userColumns: DataTableColumn<AdminUser>[] = [
+  {
+    key: "name",
+    label: "用户",
+    sortable: true,
+    render: (u) => (
+      <div className="flex items-center gap-2.5">
+        <Avatar className="h-7 w-7 text-[10px]">{u.name.slice(0, 1)}</Avatar>
+        <div>
+          <div className="font-medium">{u.name}</div>
+          <div className="text-xs text-muted-foreground">{u.email}</div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    key: "role",
+    label: "角色",
+    render: (u) => <Badge variant="outline">{u.role}</Badge>,
+  },
+  {
+    key: "status",
+    label: "状态",
+    sortable: true,
+    render: (u) => (
+      <span className={`inline-flex items-center gap-1.5 text-xs ${u.status === "活跃" ? "text-emerald-500" : "text-muted-foreground"}`}>
+        <span className={`h-1.5 w-1.5 rounded-full ${u.status === "活跃" ? "bg-emerald-500" : "bg-muted-foreground"}`} />
+        {u.status}
+      </span>
+    ),
+  },
+  { key: "lastLogin", label: "最后登录" },
 ]
 
 export default function DashboardPage() {
@@ -43,7 +79,7 @@ export default function DashboardPage() {
         <div className="lg:col-span-4">
           <div className="rounded-xl border border-border p-5">
             <h2 className="text-base font-semibold mb-4">最近用户</h2>
-            <DataTable users={recentUsers} />
+            <DataTable data={recentUsers} columns={userColumns} rowKey={(u) => u.email} />
           </div>
         </div>
 
